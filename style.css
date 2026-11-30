@@ -1099,7 +1099,7 @@ nav{padding-top:10px;padding-bottom:6px}
 .article-nav .suiv{text-align:right}
 @media(max-width:700px){.article-nav{grid-template-columns:minmax(0,1fr)}.article-nav .suiv{text-align:left}}
 
-.article .suite-lecture{font-size:.95em;opacity:.85}
+.article .suite-lecture{font-size:.95em}
 
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .form .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
