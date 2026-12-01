@@ -1220,3 +1220,13 @@ picture{display:contents}
 
 .article .lire-aussi{margin:-.4em 0 1.6em;padding-left:22px}
 .article .lire-aussi li{margin-bottom:.4em}
+
+/* Le rouge est réservé aux actions (boutons, liens, prix) : les titres sur fond clair passent au texte foncé */
+main section:not(.dark):not(.hero):not(.band) h2,
+main section:not(.dark):not(.hero):not(.band) h3,
+main .card h3,
+main .engagements strong{color:var(--texte)}
+.carnet .card:nth-child(5n+3) h3,
+.carnet .card:nth-child(5n+5) h3{color:var(--texte)}
+.carnet main section:not(.dark):not(.hero):not(.band) .card:nth-child(5n+1) h3,
+.carnet main section:not(.dark):not(.hero):not(.band) .card:nth-child(5n+4) h3{color:#fff}
