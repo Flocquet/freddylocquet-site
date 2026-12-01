@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /notes/
+Disallow: /caisse/
 
 Sitemap: https://freddylocquet.fr/sitemap.xml

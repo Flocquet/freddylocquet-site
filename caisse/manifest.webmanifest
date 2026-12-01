@@ -1,0 +1,13 @@
+{
+  "name": "Caisse de Freddy",
+  "short_name": "Caisse",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F6F1E5",
+  "theme_color": "#B52F23",
+  "lang": "fr",
+  "icons": [
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
