@@ -61,10 +61,16 @@ nav button.on{color:var(--cta);box-shadow:inset 0 2px 0 var(--cta)}
 .seg .chip{white-space:nowrap}
 .toast{position:fixed;left:50%;bottom:94px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:10px 18px;border-radius:20px;opacity:0;transition:.25s;pointer-events:none}
 .toast.show{opacity:1}
-.hid{display:none}
+.hid{display:none!important}
 .hist{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .x{border:0;background:none;color:var(--cta);font-size:20px;padding:6px}
 .disc{font-size:12px;color:var(--soft);margin-top:24px}
+
+.hist .acts{display:flex;align-items:center;gap:2px;flex-shrink:0}
+.inv{border:1px solid var(--line);background:var(--bone);color:var(--deep);border-radius:999px;padding:6px 12px;font:600 13px 'Open Sans',sans-serif}
+.modal{position:fixed;inset:0;background:rgba(36,31,28,.5);display:flex;align-items:flex-end;justify-content:center;z-index:50;padding:0}
+.modal .card{width:100%;max-width:560px;border-radius:var(--leaf) var(--leaf) 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
+textarea{resize:vertical}
 </style>
 </head>
 <body>
@@ -115,6 +121,18 @@ nav button.on{color:var(--cta);box-shadow:inset 0 2px 0 var(--cta)}
    <button class="btn alt" id="savePresta" style="margin-top:0">Enregistrer les prestations</button>
    <button class="btn alt" id="resetPresta">Remettre les tarifs du site</button>
   </div>
+  <h2>Mes informations (factures)</h2>
+  <div class="card">
+   <label>Nom</label><input id="me-name" type="text">
+   <label>Activité</label><input id="me-activity" type="text">
+   <label>Adresse</label><textarea id="me-address" rows="2"></textarea>
+   <label>Téléphone</label><input id="me-phone" type="text">
+   <label>E-mail</label><input id="me-email" type="text">
+   <label>SIRET</label><input id="me-siret" type="text" inputmode="numeric" placeholder="14 chiffres">
+   <label>Mention de TVA</label><input id="me-tva" type="text">
+   <label>Mentions complémentaires</label><textarea id="me-cond" rows="3"></textarea>
+   <button class="btn alt" id="saveMe">Enregistrer mes informations</button>
+  </div>
   <h2>Sauvegarde</h2>
   <div class="card">
    <p class="mute" style="margin-top:0">Les données restent sur ce téléphone. Fais une sauvegarde de temps en temps (envoi par mail ou message à toi-même).</p>
@@ -132,8 +150,19 @@ nav button.on{color:var(--cta);box-shadow:inset 0 2px 0 var(--cta)}
  <button data-v="histo"><b>≡</b>Historique</button>
  <button data-v="reglages"><b>⚙︎</b>Réglages</button>
 </nav>
+<div class="modal hid" id="invModal"><div class="card">
+ <h1 style="margin-top:0" id="invTitle">Facture</h1>
+ <p class="mute" id="invSum" style="margin-top:-6px"></p>
+ <label>Nom du client</label><input id="cName" type="text" autocomplete="off">
+ <label>Adresse du client (facultatif)</label><textarea id="cAddr" rows="2"></textarea>
+ <label>Date de la facture</label><input id="cDate" type="date">
+ <button class="btn" id="invGo">Créer le PDF</button>
+ <button class="btn alt" id="invCancel">Annuler</button>
+ <p class="mute" style="margin-bottom:0">Le nom et l'adresse du client ne sont pas conservés dans l'appli.</p>
+</div></div>
 <div class="toast" id="toast"></div>
 
+<script src="jspdf.min.js"></script>
 <script>
 const KEY='caisse-freddy-v2';
 // Prestations et tarifs repris de la page Tarifs du site
@@ -151,10 +180,12 @@ const DEFAULT_PRESTA=[
  {tech:'Autres',label:'Frais de déplacement à domicile',price:0,forfait:true},
  {tech:'Autres',label:'Conférence / accompagnement collectif (devis)',price:0}
 ];
+const ME_DEFAULT={name:'Freddy Locquet',activity:'Accompagnement des enfants, adolescents, parents et professionnels',address:'22 rue Sainte-Marie\n79200 Le Tallud',phone:'',email:'',siret:'',tva:'TVA non applicable, article 293 B du CGI',cond:'Accompagnement ne remplaçant ni un suivi médical, ni un suivi psychologique.'};
 const PAYS=['Virement','Espèces','Chèque'];
 let db;
 try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!db||!db.sessions||!db.presta)db={presta:DEFAULT_PRESTA,sessions:[]};
+db.me=Object.assign({},ME_DEFAULT,db.me||{});db.invN=db.invN||{};
 const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(db));navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){toast('Enregistrement impossible !')}};
 const $=id=>document.getElementById(id);
 const eur=n=>n.toLocaleString('fr-FR',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+' €';
@@ -216,11 +247,12 @@ function drawBilan(){
 }
 function drawHisto(){
  const l=[...db.sessions].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).slice(0,200);
- $('histo').innerHTML=l.length?l.map(s=>`<div class="row hist"><div><b>${eur(s.amount)}</b> · ${esc(s.tech)}<div class="mute">${esc(s.presta||'')} · ${s.date.split('-').reverse().join('/')} · ${esc(s.pay)}${s.note?' · '+esc(s.note):''}</div></div><button class="x" data-id="${s.id}" aria-label="Supprimer">✕</button></div>`).join(''):'<span class="mute">Aucune séance.</span>';
+ $('histo').innerHTML=l.length?l.map(s=>`<div class="row hist"><div><b>${eur(s.amount)}</b> · ${esc(s.tech)}<div class="mute">${esc(s.presta||'')} · ${s.date.split('-').reverse().join('/')} · ${esc(s.pay)}${s.note?' · '+esc(s.note):''}</div></div><span class="acts"><button class="inv" data-id="${s.id}">${s.inv?'Facture '+s.inv.slice(-3):'Facture'}</button><button class="x" data-id="${s.id}" aria-label="Supprimer">✕</button></span></div>`).join(''):'<span class="mute">Aucune séance.</span>';
+ $('histo').querySelectorAll('.inv').forEach(b=>b.onclick=()=>openInv(b.dataset.id));
  $('histo').querySelectorAll('.x').forEach(b=>b.onclick=()=>{if(confirm('Supprimer cette séance ?')){db.sessions=db.sessions.filter(s=>s.id!=b.dataset.id);persist();drawAll()}});
 }
 const prestaText=()=>db.presta.map(p=>[p.tech,p.label,p.price].concat(p.forfait?['forfait']:[]).join(' | ')).join('\n');
-function drawAll(){drawForm();drawToday();drawBilan();drawHisto();$('presta').value=prestaText()}
+function drawAll(){fillMe();drawForm();drawToday();drawBilan();drawHisto();$('presta').value=prestaText()}
 
 $('savePresta').onclick=()=>{
  const out=[];
@@ -253,6 +285,76 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
  ['saisie','bilan','histo','reglages'].forEach(v=>$('v-'+v).classList.toggle('hid',v!==b.dataset.v));
  scrollTo(0,0);
 });
+
+// ---------- Factures PDF ----------
+const MEF=['name','activity','address','phone','email','siret','tva','cond'];
+function fillMe(){MEF.forEach(k=>{const e=$('me-'+k);if(e&&document.activeElement!==e)e.value=db.me[k]||''})}
+$('saveMe').onclick=()=>{MEF.forEach(k=>db.me[k]=$('me-'+k).value.trim());persist();toast('Informations enregistrées ✓')};
+let invSession=null;
+function openInv(id){
+ invSession=db.sessions.find(s=>s.id==id);if(!invSession)return;
+ if(!db.me.siret){toast('Renseigne ton SIRET dans Réglages');}
+ $('invTitle').textContent=invSession.inv?('Facture '+invSession.inv):'Nouvelle facture';
+ $('invSum').textContent=`${invSession.tech} · ${invSession.presta||''} · ${eur(invSession.amount)}`;
+ $('cName').value='';$('cAddr').value='';$('cDate').value=invSession.date;
+ $('invModal').classList.remove('hid');setTimeout(()=>$('cName').focus(),50);
+}
+$('invCancel').onclick=()=>$('invModal').classList.add('hid');
+const fmtN=n=>{const [a,b]=Math.abs(n).toFixed(2).split('.');return a.replace(/\B(?=(\d{3})+(?!\d))/g,' ')+','+b+' EUR_SIGN'};
+const money=n=>fmtN(n).replace('EUR_SIGN','€');
+const frDate=d=>d.split('-').reverse().join('/');
+function hex(h){h=h.replace('#','');return[0,2,4].map(i=>parseInt(h.substr(i,2),16))}
+function nextNumber(year){const n=(db.invN[year]||0)+1;db.invN[year]=n;return 'FAC-'+year+'-'+String(n).padStart(3,'0')}
+$('invGo').onclick=async()=>{
+ const s=invSession;if(!s)return;
+ const cn=$('cName').value.trim();if(!cn)return toast('Indique le nom du client');
+ const idate=$('cDate').value||s.date;
+ if(!s.inv){s.inv=nextNumber(idate.slice(0,4));persist();drawHisto()}
+ const blob=buildPdf(s,cn,$('cAddr').value.trim(),idate);
+ const fname='Facture-'+s.inv+'.pdf';
+ const f=new File([blob],fname,{type:'application/pdf'});
+ $('invModal').classList.add('hid');
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:fname})}catch(e){}}
+ else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=fname;a.click()}
+};
+function buildPdf(s,clientName,clientAddr,idate){
+ const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'});
+ const me=db.me,acc=hex(getComputedStyle(document.documentElement).getPropertyValue('--cta').trim()||'#333333');
+ const L=20,R=190,ink=[36,31,28],soft=[110,104,98];
+ let y=24;
+ doc.setTextColor(...ink).setFont('helvetica','bold').setFontSize(15).text(me.name||'',L,y);
+ doc.setFont('helvetica','normal').setFontSize(10);y+=6;
+ doc.setTextColor(...soft);
+ const lines=[me.activity,...(me.address||'').split('\n'),me.phone,me.email,me.siret?'SIRET : '+me.siret:''].filter(Boolean);
+ lines.forEach(t=>{doc.text(t,L,y);y+=5});
+ doc.setTextColor(...acc).setFont('helvetica','bold').setFontSize(24).text('FACTURE',R,24,{align:'right'});
+ doc.setTextColor(...ink).setFontSize(10).setFont('helvetica','normal');
+ doc.text('N° '+s.inv,R,32,{align:'right'});doc.text('Date : '+frDate(idate),R,37,{align:'right'});
+ y=Math.max(y,45)+14;
+ doc.setTextColor(...soft).setFontSize(9).text('FACTURÉ À',L,y);y+=6;
+ doc.setTextColor(...ink).setFont('helvetica','bold').setFontSize(11).text(clientName,L,y);y+=5.5;
+ doc.setFont('helvetica','normal').setFontSize(10);
+ clientAddr.split('\n').filter(Boolean).forEach(t=>{doc.text(t,L,y);y+=5});
+ y+=14;
+ doc.setFillColor(...acc).rect(L,y,R-L,8,'F');
+ doc.setTextColor(255,255,255).setFont('helvetica','bold').setFontSize(10).text('Désignation',L+3,y+5.4).text('Montant',R-3,y+5.4,{align:'right'});
+ y+=8;
+ doc.setTextColor(...ink).setFont('helvetica','normal');
+ const desig=[s.tech+(s.presta?' - '+s.presta:''),'Séance du '+frDate(s.date)];
+ doc.text(doc.splitTextToSize(desig[0],R-L-45),L+3,y+7);
+ doc.setTextColor(...soft).setFontSize(9).text(desig[1],L+3,y+12.5);
+ doc.setTextColor(...ink).setFontSize(10).text(money(s.amount),R-3,y+7,{align:'right'});
+ y+=18;doc.setDrawColor(210,200,190).line(L,y,R,y);
+ y+=9;doc.setFont('helvetica','bold').setFontSize(12).text('Total à payer',L+3,y).text(money(s.amount),R-3,y,{align:'right'});
+ y+=7;doc.setFont('helvetica','normal').setFontSize(9).setTextColor(...soft);
+ if(me.tva){doc.text(doc.splitTextToSize(me.tva,R-L-6),L+3,y);y+=5}
+ y+=6;doc.setFontSize(10).setTextColor(...ink).setFont('helvetica','bold');
+ doc.text('Facture acquittée : réglée le '+frDate(s.date)+' par '+s.pay.toLowerCase()+'.',L,y);
+ y+=10;doc.setFont('helvetica','normal').setFontSize(9).setTextColor(...soft);
+ doc.text(doc.splitTextToSize(me.cond||'',R-L),L,y);
+ return doc.output('blob');
+}
+
 drawAll();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
