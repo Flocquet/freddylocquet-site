@@ -84,7 +84,7 @@ nav button b{height:28px;line-height:28px;font-size:22px}
   <h1>Nouvelle séance</h1>
   <div class="card">
    <label>Technique</label><div class="chips" id="techChips"></div>
-   <div id="prestaBox" class="hid"><label>Prestation</label><div class="chips" id="prestaChips"></div></div>
+   <div id="prestaBox" class="hid"><label>Formule</label><div class="chips" id="prestaChips"></div></div>
    <label>Montant payé (€)</label>
    <input id="amount" class="amount" type="text" inputmode="decimal" placeholder="0" autocomplete="off">
    <label>Mode de paiement</label>
@@ -211,8 +211,13 @@ function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');set
 let selTech=null,selPresta=null,selPay='Virement',period='mois';
 
 function chips(el,list,sel,cb){el.innerHTML='';list.forEach(x=>{const b=document.createElement('button');b.className='chip'+(x.key===sel?' on':'');b.innerHTML=x.html;b.onclick=()=>cb(x.key);el.appendChild(b)})}
+function pickTech(t){
+ selTech=t;const pl=db.presta.filter(p=>p.tech===t);
+ if(pl.length===1){selPresta=0;$('amount').value=String(pl[0].price)}else{selPresta=null;$('amount').value=''}
+ drawForm();
+}
 function drawForm(){
- chips($('techChips'),techs().map(t=>({key:t,html:esc(t)})),selTech,t=>{selTech=t;selPresta=null;drawForm()});
+ chips($('techChips'),techs().map(t=>({key:t,html:esc(t)})),selTech,t=>pickTech(t));
  const pl=db.presta.filter(p=>p.tech===selTech);
  $('prestaBox').classList.toggle('hid',!selTech);
  chips($('prestaChips'),pl.map((p,i)=>({key:i,html:`${esc(p.label)} <small>· ${eur(p.price)}</small>`})),selPresta,i=>{selPresta=i;$('amount').value=String(pl[i].price);drawForm()});
@@ -221,11 +226,12 @@ function drawForm(){
 $('save').onclick=()=>{
  const a=parseFloat(($('amount').value||'').replace(',','.').replace(/\s/g,''));
  if(!selTech)return toast('Choisis une technique');
- const p=selPresta!=null?db.presta.filter(x=>x.tech===selTech)[selPresta]:null;
- if(!p)return toast('Choisis une prestation');
+ const pl0=db.presta.filter(x=>x.tech===selTech);
+ const p=selPresta!=null?pl0[selPresta]:(pl0.length===1?pl0[0]:null);
+ if(!p)return toast('Choisis aussi la formule (durée, tarif…)');
  if(!(a>=0)||$('amount').value==='')return toast('Indique le montant');
  db.sessions.push({id:Date.now(),date:$('date').value||iso(new Date()),tech:p.tech,presta:p.label,forfait:!!p.forfait,amount:a,pay:selPay,note:$('note').value.trim()});
- persist();$('amount').value='';$('note').value='';selPresta=null;toast('Séance enregistrée ✓');drawAll();
+ persist();$('amount').value='';$('note').value='';pickTech(selTech);toast('Séance enregistrée ✓');drawAll();
 };
 $('date').value=iso(new Date());
 
