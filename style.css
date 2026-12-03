@@ -919,6 +919,14 @@ footer{
   text-align:center;
   font-size:15px;
 }
+footer img{
+  width:84px;
+  height:84px;
+  border-radius:50%;
+  object-fit:cover;
+  box-shadow:0 0 0 3px var(--beige);
+  margin:0 auto 14px;
+}
 footer a{
   color:#fff;
   text-decoration:underline;
