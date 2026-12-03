@@ -1230,3 +1230,10 @@ main .engagements strong{color:var(--texte)}
 .carnet .card:nth-child(5n+5) h3{color:var(--texte)}
 .carnet main section:not(.dark):not(.hero):not(.band) .card:nth-child(5n+1) h3,
 .carnet main section:not(.dark):not(.hero):not(.band) .card:nth-child(5n+4) h3{color:#fff}
+
+/* Accueil : portrait en pied (mur), cadrage vertical complet */
+.presentation-grid .portrait-mur{height:auto;aspect-ratio:2/3;object-position:50% 0}
+.presentation-grid picture{display:block}
+@media(max-width:900px){
+  .presentation-grid .portrait-mur{max-width:340px;aspect-ratio:1/1;object-position:50% 22%}
+}
