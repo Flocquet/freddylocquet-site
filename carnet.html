@@ -264,5 +264,22 @@ nous pouvons prendre le temps d’en échanger.</p>
 </footer>
 
 <script src="menu.js" defer></script>
+<script>
+/* Article à la une : change chaque semaine, parmi tous les articles listés sur la page */
+(function(){
+  try{
+    var une=document.querySelector('.carnet-citation');
+    var cartes=document.querySelectorAll('.cards .card');
+    if(!une||!cartes.length)return;
+    var semaine=Math.floor((Date.now()+4*864e5)/(7*864e5)); /* semaine du lundi */
+    var c=cartes[semaine%cartes.length];
+    var t=c.querySelector('h3'),a=c.querySelector('.card-link');
+    if(!t||!a)return;
+    une.href=a.getAttribute('href');
+    une.querySelector('.carnet-citation-texte').textContent='\u00ab\u00a0'+t.textContent.trim()+'\u00a0\u00bb';
+  }catch(e){}
+})();
+</script>
+
 </body>
 </html>
