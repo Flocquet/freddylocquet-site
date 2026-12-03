@@ -1260,3 +1260,67 @@ main .engagements strong{color:var(--texte)}
   .parcours-intro{grid-template-columns:1fr}
   .parcours-portrait{max-width:340px}
 }
+
+/* Accompagnements individuels : entrées par profil dans le bandeau */
+.entrees-titre{
+  font-family:var(--display);
+  font-weight:800;
+  font-size:var(--t-h3,22px);
+  color:#fff;
+  margin:8px 0 16px;
+}
+.entrees{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+}
+.entree{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  padding:20px 18px 22px;
+  color:#fff;
+  text-decoration:none;
+  border:1px solid rgba(255,255,255,.7);
+  border-radius:18px;
+  transition:background .2s,color .2s;
+}
+.entree strong{
+  font-family:var(--display);
+  font-weight:800;
+  font-size:18px;
+  line-height:1.2;
+}
+.entree strong::after{content:" \2192"}
+.entree span{font-size:16px;line-height:1.5;font-style:italic}
+.entree:hover,.entree:focus-visible{background:#fff;color:var(--ciel-profond)}
+@media(max-width:900px){.entrees{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.entrees{grid-template-columns:1fr}}
+
+/* Carnet : grande citation en bandeau */
+.carnet-citation{
+  display:block;
+  padding:clamp(32px,6vw,72px) clamp(24px,5vw,64px);
+  margin-bottom:44px;
+  background:var(--rouge);
+  color:#fff;
+  text-decoration:none;
+  border-radius:26px;
+  box-shadow:0 18px 40px rgba(36,31,28,.18);
+}
+.carnet-citation-texte{
+  display:block;
+  max-width:18em;
+  font-family:var(--display);
+  font-weight:800;
+  font-size:clamp(28px,4.4vw,56px);
+  line-height:1.15;
+}
+.carnet-citation-lien{
+  display:inline-block;
+  margin-top:24px;
+  padding-bottom:2px;
+  border-bottom:3px solid var(--jaune);
+  font-weight:700;
+}
+.carnet-citation:hover .carnet-citation-lien,.carnet-citation:focus-visible .carnet-citation-lien{background:var(--jaune);color:var(--texte)}
