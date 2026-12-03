@@ -531,13 +531,15 @@ section{padding-block:var(--space)}
    CONTACT
    ========================================================= */
 .contact{text-align:center}
+.contact-photo picture{display:block}
 .contact-photo img{
-  width:220px;
-  height:220px;
+  display:block;
+  width:min(100%,560px);
+  height:auto;
+  aspect-ratio:3/2;
   margin:0 auto;
-  object-fit:cover;
-  border-radius:50%;
-  box-shadow:0 0 0 10px var(--beige);
+  border-radius:26px;
+  box-shadow:0 18px 40px rgba(36,31,28,.18);
 }
 .contact h1{
   font-family:var(--display);
@@ -1005,7 +1007,6 @@ footer a{
   .brand{flex-basis:100%}
   .brand span{display:none}
   .hero-text h1{font-size:clamp(38px,10vw,64px)}
-  .contact-photo img{width:180px;height:180px}
 }
 
 /* Améliorations finales */
