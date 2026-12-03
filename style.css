@@ -1237,3 +1237,7 @@ main .engagements strong{color:var(--texte)}
 @media(max-width:900px){
   .presentation-grid .portrait-mur{max-width:340px;aspect-ratio:1/1;object-position:50% 22%}
 }
+
+/* Mon parcours : portrait vertical dans un bandeau large, cadré sur le visage */
+.parcours-photo img.cadre-visage{object-position:50% 40%}
+@media(max-width:900px){.parcours-photo img.cadre-visage{object-position:50% 30%}}
