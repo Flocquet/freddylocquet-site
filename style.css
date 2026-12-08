@@ -1324,3 +1324,9 @@ main .engagements strong{color:var(--texte)}
   font-weight:700;
 }
 .carnet-citation:hover .carnet-citation-lien,.carnet-citation:focus-visible .carnet-citation-lien{background:var(--jaune);color:var(--texte)}
+
+/* Lisibilité de la grille (2026-12-08) */
+.card .prix-ref{color:var(--doux);font-size:var(--t-small);margin:-4px 0 12px}
+.guide-titre{margin:8px 0 18px}
+.guide-formule{margin-bottom:12px}
+.guide-fin{margin:0 0 36px}

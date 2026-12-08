@@ -21,7 +21,7 @@
 
 <link rel="preload" href="fonts/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/open-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261204i">
+<link rel="stylesheet" href="style.css?v=20261208a">
 <meta name="theme-color" content="#D1382A">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -231,8 +231,18 @@ J’accompagne les enfants, les adolescents, les parents, les familles et les pr
       <p>Les tarifs sont affichés ici, avant tout contact. TVA non applicable, article 293&nbsp;B du CGI. Déroulé, paiement et annulation&nbsp;: voir la <a class="lien" href="faq">FAQ</a> et les <a class="lien" href="conditions-de-vente">conditions de vente</a>.</p>
     </div>
 
-    <p class="niveau-titre">Faire le point</p>
-    <p class="niveau-intro">À la séance, sans engagement. Tarif solidaire&nbsp;: séance d’1&nbsp;h à 40&nbsp;€ si le quotient familial CAF est inférieur à 700&nbsp;€, sur justificatif, dans la limite de 2 créneaux par semaine.</p>
+    <h3 class="conditions-titre guide-titre">Quelle formule pour moi&nbsp;?</h3>
+    <ul class="conditions guide-formule">
+      <li><strong>Vous voulez d’abord faire le point&nbsp;:</strong> une séance d’1&nbsp;h à 60&nbsp;€, ou «&nbsp;Premiers repères&nbsp;» (3 séances et une synthèse, 165&nbsp;€).</li>
+      <li><strong>Vous voulez avancer sur plusieurs semaines, pour un enfant ou un adolescent&nbsp;:</strong> le «&nbsp;Suivi de 8 séances&nbsp;», 460&nbsp;€.</li>
+      <li><strong>Votre adolescent, de la 3<sup>e</sup> à la terminale, s’interroge sur son orientation&nbsp;:</strong> «&nbsp;Cap / Orientation&nbsp;», 590&nbsp;€.</li>
+      <li><strong>Vous êtes parent ou professionnel et souhaitez un suivi régulier&nbsp;:</strong> les séances à 60&nbsp;€ s’enchaînent au rythme que nous définissons ensemble.</li>
+    </ul>
+    <p class="niveau-intro guide-fin">Vous hésitez&nbsp;? L’appel découverte de 15&nbsp;minutes est gratuit et sans engagement.</p>
+
+    <p class="niveau-titre">À la séance</p>
+    <p class="niveau-intro">Sans engagement. Une séance d’1&nbsp;h coûte 60&nbsp;€, quel que soit le public&nbsp;; la séance famille d’1&nbsp;h&nbsp;30, 85&nbsp;€.</p>
+    <p class="niveau-intro"><strong>Tarif solidaire&nbsp;:</strong> 40&nbsp;€ la séance d’1&nbsp;h si le quotient familial CAF est inférieur à 700&nbsp;€, sur justificatif, dans la limite de 2 séances par semaine. Le déplacement à domicile est alors offert.</p>
     <div class="cards cards-4">
 
 <div class="card" id="seance-individuelle">
@@ -271,7 +281,7 @@ J’accompagne les enfants, les adolescents, les parents, les familles et les pr
     </div>
 
     <p class="niveau-titre">Avancer dans la durée</p>
-    <p class="niveau-intro">Des forfaits avec un créneau fixe chaque semaine, un appel de 10&nbsp;minutes entre deux séances et la priorité en cas d’urgence. Ces avantages valent aussi pour Cap / Orientation. Paiement en 2 ou 3 fois pour le Parcours.</p>
+    <p class="niveau-intro">Des forfaits avec un créneau fixe chaque semaine, un appel de 10&nbsp;minutes entre deux séances et la priorité en cas d’urgence. Ces avantages valent aussi pour Cap / Orientation. Paiement en 2 ou 3 fois pour le Suivi de 8&nbsp;séances.</p>
     <div class="cards forfaits">
 
 <div class="card" id="forfait-3">
@@ -279,14 +289,16 @@ J’accompagne les enfants, les adolescents, les parents, les familles et les pr
         <p><strong>Pour&nbsp;:</strong> un enfant, un adolescent ou des parents</p>
         <p><strong>Durée&nbsp;:</strong> 3 séances de 1&nbsp;h et une synthèse finale</p>
         <p class="prix"><strong>165 €</strong><span>les 3 séances et la synthèse</span></p>
+        <p class="prix-ref">Au lieu de 180&nbsp;€ à la séance (3 séances à 60&nbsp;€), soit 15&nbsp;€ de moins.</p>
         <p>Pour faire le point, retrouver des repères et décider ensemble de la suite.</p>
       </div>
 
 <div class="card" id="forfait-8">
-        <h3>«&nbsp;Parcours&nbsp;»</h3>
+        <h3>«&nbsp;Suivi de 8&nbsp;séances&nbsp;»</h3>
         <p><strong>Pour&nbsp;:</strong> un enfant ou un adolescent</p>
         <p><strong>Durée&nbsp;:</strong> 8 séances sur 6 à 8 semaines, dont 1 séance familiale, un écrit après chaque séance et un bilan final</p>
         <p class="prix"><strong>460 €</strong><span>payable en 2 ou 3 fois</span></p>
+        <p class="prix-ref">Au lieu de 505&nbsp;€ à la séance (7 séances à 60&nbsp;€ et 1 séance famille à 85&nbsp;€), soit 45&nbsp;€ de moins.</p>
         <p>Pour avancer dans la durée, avec des objectifs suivis d’une séance à l’autre.</p>
       </div>
 
@@ -298,10 +310,11 @@ J’accompagne les enfants, les adolescents, les parents, les familles et les pr
 <div class="card" id="forfait-orientation">
         <h3>«&nbsp;Cap / Orientation&nbsp;»</h3>
         <p><strong>Pour&nbsp;:</strong> les adolescents, de la 3<sup>e</sup> à la terminale</p>
-        <p><strong>Durée&nbsp;:</strong> lancement en famille, 5 séances, restitution en famille, suivi un mois plus tard</p>
+        <p><strong>Durée&nbsp;:</strong> lancement en famille, 5 séances, restitution en famille, suivi un mois plus tard (8 rencontres en tout)</p>
         <p class="prix"><strong>590 €</strong><span>payable en 3 fois</span></p>
+        <p class="prix-ref">Un projet complet, au prix du projet et non de la séance&nbsp;: les 8 rencontres et le document final «&nbsp;Mon cap&nbsp;».</p>
         <p>Se connaître, explorer, construire un cap, avec un document final «&nbsp;Mon cap&nbsp;».</p>
-        <a class="card-link" href="orientation">Voir le parcours Orientation</a>
+        <a class="card-link" href="orientation">Voir le détail de l’Orientation</a>
       </div>
 
     </div>
@@ -309,7 +322,7 @@ J’accompagne les enfants, les adolescents, les parents, les familles et les pr
     <h3 class="conditions-titre">Bon à savoir</h3>
     <ul class="conditions">
       <li><strong>Cabinet ou visio&nbsp;:</strong> au cabinet, 22 rue Sainte-Marie, 79200 Le Tallud, ou en visio, au même tarif. Pour l’instant, le cabinet est partagé avec <a class="lien" href="https://luciedamiensneurolink.com/" target="_blank" rel="noopener">Lucie DAMIENS</a>, praticienne en libération musculaire profonde et libération&nbsp;émotionnelle.</li>
-      <li><strong>À domicile&nbsp;:</strong> selon la situation. Déplacement à 0,60&nbsp;€ par kilomètre depuis Le Tallud (6&nbsp;€ à 10&nbsp;km, 18&nbsp;€ à 30&nbsp;km, 24&nbsp;€ à 40&nbsp;km), dans un rayon de 40&nbsp;km&nbsp;; offert aux familles au tarif solidaire.</li>
+      <li><strong>À domicile&nbsp;:</strong> sur demande, quand venir au cabinet est difficile (jeune qui ne sort plus, parent sans moyen de transport ou à mobilité réduite, parent seul avec de jeunes enfants). Déplacement à 0,60&nbsp;€ par kilomètre depuis Le Tallud, calculé sur le trajet aller seulement (6&nbsp;€ à 10&nbsp;km, 18&nbsp;€ à 30&nbsp;km, 24&nbsp;€ à 40&nbsp;km), dans un rayon de 40&nbsp;km&nbsp;; offert aux familles au tarif solidaire.</li>
       <li><strong>Annulation&nbsp;:</strong> une séance peut être reportée ou annulée jusqu’à 48&nbsp;h avant&nbsp;; au-delà, elle reste due.</li>
       <li><strong>Rétractation&nbsp;:</strong> pour une séance réservée à distance, vous disposez de 14&nbsp;jours pour vous rétracter. Si vous demandez que la séance ait lieu avant la fin de ce délai, vous ne réglez que ce qui a été effectué&nbsp;; une séance entièrement réalisée à votre demande n’est plus remboursable.</li>
       <li><strong>Limites&nbsp;:</strong> l’accompagnement ne remplace ni un suivi médical, ni un suivi psychologique, et n’établit aucun diagnostic. Aucun résultat n’est garanti&nbsp;: nous faisons régulièrement le point.</li>
