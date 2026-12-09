@@ -98,7 +98,7 @@ nav{
 .brand span{
   display:block;
   font-family:var(--sans);
-  font-size:12px;
+  font-size:14px;
   letter-spacing:.04em;
   color:var(--ciel-profond);
 }
@@ -792,7 +792,7 @@ section{padding-block:var(--space)}
 /* Accompagnements collectifs : fiches de format */
 .format dt{
   margin-top:14px;
-  font-size:13px;
+  font-size:14px;
   font-weight:700;
   letter-spacing:.06em;
   text-transform:uppercase;
@@ -899,7 +899,10 @@ section{padding-block:var(--space)}
 .lien:hover{color:var(--ciel-profond)}
 .card .card-link{
   display:inline-block;
-  margin-top:14px;
+  margin-top:6px;
+  padding:10px 0;
+  min-height:44px;
+  box-sizing:border-box;
   color:var(--rouge-texte);
   font-weight:600;
   text-decoration:underline;
@@ -959,7 +962,7 @@ footer a{
 @media(max-width:1000px){
   /* les deux boutons restent visibles sur mobile, côte à côte */
   nav .cta-group{order:1;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  nav .cta{display:flex;align-items:center;justify-content:center;min-height:52px;white-space:normal;text-align:center;border-radius:16px;padding:8px;font-size:13px;line-height:1.25;box-shadow:3px 3px 0 var(--ciel-fonce)}
+  nav .cta{display:flex;align-items:center;justify-content:center;min-height:52px;white-space:normal;text-align:center;border-radius:16px;padding:8px;font-size:14px;line-height:1.25;box-shadow:3px 3px 0 var(--ciel-fonce)}
   nav .cta-secondary{background:#fff;color:var(--rouge);border-color:var(--rouge)}
   header{position:static}
   .hero{display:block;min-height:0}
