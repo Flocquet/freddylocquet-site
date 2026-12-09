@@ -1333,3 +1333,9 @@ main .engagements strong{color:var(--texte)}
 .guide-titre{margin:8px 0 18px}
 .guide-formule{margin-bottom:12px}
 .guide-fin{margin:0 0 36px}
+
+/* accueil, ordinateur : les deux cartes descendent pour dégager le visage et le buste */
+@media(min-width:1001px){
+  .hero{align-items:stretch}
+  .hero-aside{align-self:flex-end;display:flex;align-items:flex-end}
+}
